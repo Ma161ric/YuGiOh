@@ -1,33 +1,41 @@
-![Scala CI](https://github.com/ma161ric/YuGiOh/actions/workflows/scala.yml/badge.svg?branch=main)
-[![Coverage Status](https://coveralls.io/repos/github/Ma161ric/YuGiOh/badge.svg?branch=main)](https://coveralls.io/github/Ma161ric/YuGiOh?branch=SE05-architectureCorrect)
-![GitHub contributors](https://img.shields.io/github/contributors/ma161ric/YuGiOh?color=green)
-[![GitHub repo size](https://img.shields.io/github/repo-size/ma161ric/YuGiOh)](https://www.youtube.com/watch?v=dQw4w9WgXcQ)
+# Yu-Gi-Oh! in Scala
 
-# YuGiOh
-This game is nice and beautiful
+Two-player card game written in Scala 3. It started as the project for the Software Engineering course at HTWG Konstanz and was built by a team of two in 2023.
 
-This project is developed as an example for the lecture Software Engineering at the HTWG Konstanz. 
+## What it does
 
-You can compile code with `sbt compile`, run it with `sbt run`, and `sbt console` will start a Scala 3 REPL.
+- Two players draw, play and attack in turns
+- Playable in the terminal (TUI) and in a graphical interface (Scala Swing), both at the same time
+- Games can be saved and loaded as XML or JSON
 
-# Contributors
+## How it is built
 
-![GitHub Contributors Image](https://contrib.rocks/image?repo=ma161ric/YuGiOh)
+- **MVC:** model, controller and views are separated, the views follow the controller through the Observer pattern
+- **Dependency injection:** Google Guice wires the components behind interfaces (`Module.scala`)
+- **Design patterns:** Command with an undo manager, Strategy, State
+- **Tests:** 42 ScalaTest tests for the model and for saving and loading
 
-#### [Marcel](https://github.com/ma161ric)
-![image](https://github-readme-streak-stats.herokuapp.com/?user=ma161ric)
+```
+src/main/scala/de/htwg/se/yuGiOh/
+  aview/        terminal and graphical interface
+  controller/   game flow, commands and strategies
+  model/        field, player, cards, file IO
+  util/         Observable, UndoManager
+```
 
-#### [Sarah](https://github.com/sxrxhxmxsxrxs)
-![image](https://github-readme-streak-stats.herokuapp.com/?user=sxrxhxmxsxrxs)
+## Run it
 
-## JOTD - Joke of the Day
-![Jokes Card](https://readme-jokes.vercel.app/api)
+You need a JDK and [sbt](https://www.scala-sbt.org/).
 
-## sbt project compiled with Scala 3
+```bash
+sbt run
+sbt test
+```
 
-### Usage
+## Team
 
-This is a normal sbt project. You can compile code with `sbt compile`, run it with `sbt run`, and `sbt console` will start a Scala 3 REPL.
+[Marcel](https://github.com/ma161ric) and [Sarah](https://github.com/sxrxhxmxsxrxs)
 
-For more information on the sbt-dotty plugin, see the
-[scala3-example-project](https://github.com/scala/scala3-example-project/blob/main/README.md).
+## License
+
+[MIT](LICENSE)
